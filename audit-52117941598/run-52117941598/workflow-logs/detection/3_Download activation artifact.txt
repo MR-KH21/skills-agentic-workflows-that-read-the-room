@@ -1,0 +1,37 @@
+﻿2026-12-27T13:50:41.6986863Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+2026-12-27T13:50:41.6987352Z with:
+2026-12-27T13:50:41.6987553Z   name: activation
+2026-12-27T13:50:41.6987877Z   path: /home/runner/work/_temp/gh-aw-detection-activation
+2026-12-27T13:50:41.6988229Z   merge-multiple: false
+2026-12-27T13:50:41.6988568Z   repository: MR-KH21/skills-agentic-workflows-that-read-the-room
+2026-12-27T13:50:41.6988946Z   run-id: 52117941598
+2026-12-27T13:50:41.6989169Z   skip-decompress: false
+2026-12-27T13:50:41.6989405Z   digest-mismatch: error
+2026-12-27T13:50:41.6989619Z env:
+2026-12-27T13:50:41.6989836Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-27T13:50:41.6990135Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-27T13:50:41.6990380Z   GH_AW_OTEL_METRICS: true
+2026-12-27T13:50:41.6990643Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-27T13:50:41.6991564Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=MR-KH21/skills-agentic-workflows-that-read-the-room,gh-aw.run.id=52117941598,github.run_id=52117941598,gh-aw.engine.id=copilot
+2026-12-27T13:50:41.6992532Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-27T13:50:41.6992783Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-27T13:50:41.6993218Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-27T13:50:41.6993488Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-27T13:50:41.6994089Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-27T13:50:41.6994356Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-27T13:50:41.6994727Z   GH_AW_NODE: /home/runner/actions-runner/extracted/externals/node24/bin/node
+2026-12-27T13:50:41.6995201Z   GITHUB_AW_OTEL_TRACE_ID: eda896158a12a8d7519a1cb9c911c3c1
+2026-12-27T13:50:41.6995708Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 1300592e26212dc2
+2026-12-27T13:50:41.6996051Z   GITHUB_AW_OTEL_JOB_START_MS: 1798379441676
+2026-12-27T13:50:41.6996330Z ##[endgroup]
+2026-12-27T13:50:41.8426915Z Downloading single artifact
+2026-12-27T13:50:41.9544563Z Preparing to download the following artifacts:
+2026-12-27T13:50:41.9546033Z - activation (ID: 17978799515, Size: 673536, Expected Digest: sha256:6e6c6d95c5a6cd9561b35708b0419f45cb2d469d4e276c7cbe4445391343a038)
+2026-12-27T13:50:42.1209870Z Redirecting to blob download url: https://productionresultssa4.blob.core.windows.net/actions-results/fb6017e3-57f9-42a8-b627-8fff993d6aa5/workflow-job-run-9805625b-8b95-5b6b-92c1-67dac6911785/artifacts/b15526c9c0e75acea3d1f8055de216c85f0330baf8604e13d8c6ce90fb90d6d7.zip
+2026-12-27T13:50:42.1211350Z Starting download of artifact to: /home/runner/work/_temp/gh-aw-detection-activation
+2026-12-27T13:50:42.1891122Z (node:4612) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-27T13:50:42.1892459Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T13:50:42.2257491Z SHA256 digest of downloaded artifact is 6e6c6d95c5a6cd9561b35708b0419f45cb2d469d4e276c7cbe4445391343a038
+2026-12-27T13:50:42.2258601Z Artifact download completed successfully.
+2026-12-27T13:50:42.2259174Z Total of 1 artifact(s) downloaded
+2026-12-27T13:50:42.2262208Z Download artifact has finished successfully

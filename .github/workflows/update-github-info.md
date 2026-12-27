@@ -12,6 +12,7 @@ engine:
   id: copilot
   copilot-sdk: true
 model-routing: false
+model: gpt-6-sol
 network:
   allowed:
     - copilot

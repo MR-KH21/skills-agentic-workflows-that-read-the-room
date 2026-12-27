@@ -1,0 +1,43 @@
+﻿2026-12-27T13:48:29.2068617Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-12-27T13:48:29.2071723Z with:
+2026-12-27T13:48:29.2341186Z   github-token: ***
+2026-12-27T13:48:29.2346427Z   script: const path = require('path');
+const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
+const { setupGlobals } = require(path.join(actionsDir, 'setup_globals.cjs'));
+setupGlobals(core, github, context, exec, io, getOctokit);
+const { main } = require(path.join(actionsDir, 'check_daily_aic_workflow_guardrail.cjs'));
+await main();
+
+2026-12-27T13:48:29.2351184Z   debug: false
+2026-12-27T13:48:29.2352119Z   user-agent: actions/github-script
+2026-12-27T13:48:29.2353191Z   result-encoding: json
+2026-12-27T13:48:29.2354308Z   retries: 0
+2026-12-27T13:48:29.2355230Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-12-27T13:48:29.2356435Z env:
+2026-12-27T13:48:29.2357327Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-27T13:48:29.2420346Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-27T13:48:29.2423054Z   GH_AW_OTEL_METRICS: true
+2026-12-27T13:48:29.2424800Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-27T13:48:29.2430113Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=MR-KH21/skills-agentic-workflows-that-read-the-room,gh-aw.run.id=52117941598,github.run_id=52117941598,gh-aw.engine.id=copilot
+2026-12-27T13:48:29.2434632Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-27T13:48:29.2436025Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-27T13:48:29.2455279Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-27T13:48:29.2518116Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-27T13:48:29.2519648Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-27T13:48:29.2523128Z   GH_AW_MAX_DAILY_AI_CREDITS: 5000
+2026-12-27T13:48:29.2528690Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-27T13:48:29.2573840Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-27T13:48:29.2576555Z   GITHUB_AW_OTEL_TRACE_ID: eda896158a12a8d7519a1cb9c911c3c1
+2026-12-27T13:48:29.2578344Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: d8fe66086cb58ebc
+2026-12-27T13:48:29.2580109Z   GITHUB_AW_OTEL_JOB_START_MS: 1798379306842
+2026-12-27T13:48:29.2581667Z   GH_AW_WORKFLOW_NAME: update-github-info
+2026-12-27T13:48:29.2582857Z   GH_AW_WORKFLOW_ID: update-github-info
+2026-12-27T13:48:29.2585770Z   GH_AW_RUN_URL: https://github.com/MR-KH21/skills-agentic-workflows-that-read-the-room/actions/runs/52117941598
+2026-12-27T13:48:29.2588590Z   GH_AW_WORKFLOW_DISPATCH_AW_CONTEXT: 
+2026-12-27T13:48:29.2590096Z   GH_AW_HAS_SLASH_COMMAND: false
+2026-12-27T13:48:29.2605750Z   GH_AW_HAS_LABEL_COMMAND: false
+2026-12-27T13:48:29.2665030Z   GH_AW_GITHUB_TOKEN: ***
+2026-12-27T13:48:29.2666663Z   GH_AW_MAX_AI_CREDITS: 1000
+2026-12-27T13:48:29.2667653Z ##[endgroup]
+2026-12-27T13:48:30.1362427Z [daily-workflow-aic] Resolved daily AIC guardrail limits: {"dailyAICThreshold":5000,"perRunMaxAICredits":1000,"perRunFallbackAvailable":true}
+2026-12-27T13:48:30.1406838Z Skipping daily workflow AI Credits guardrail for manual or command-driven runs.

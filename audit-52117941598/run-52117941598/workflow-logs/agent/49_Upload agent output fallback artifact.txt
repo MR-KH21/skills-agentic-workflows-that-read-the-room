@@ -1,0 +1,85 @@
+﻿2026-12-27T13:50:19.5221966Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-27T13:50:19.5222324Z with:
+2026-12-27T13:50:19.5222508Z   name: agent-output-fallback
+2026-12-27T13:50:19.5225370Z   path: /tmp/gh-aw/agent_output.json
+/tmp/gh-aw/safeoutputs.jsonl
+/tmp/gh-aw/agent_execution.json
+/tmp/gh-aw/agent_execution_exit_code.txt
+/tmp/gh-aw/agent-errors.jsonl
+/tmp/gh-aw/agent_usage.jsonl
+/tmp/gh-aw/agent_usage.json
+/tmp/gh-aw/agent/harness_retry.json
+/tmp/gh-aw/agent/model-endpoint-mismatch.json
+/tmp/gh-aw/agent/routing-refusal.json
+/tmp/gh-aw/agent/upstream-errors-fallback.jsonl
+/tmp/gh-aw/sandbox/firewall-audit-logs/api-proxy-logs/token-usage.jsonl
+/tmp/gh-aw/sandbox/firewall-audit-logs/api-proxy-logs/model-routing.jsonl
+/tmp/gh-aw/sandbox/firewall-audit-logs/api-proxy-logs/adaptive-selection.jsonl
+/tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs/token-usage.jsonl
+/tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs/model-routing.jsonl
+/tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs/adaptive-selection.jsonl
+/tmp/gh-aw/sandbox/firewall/audit/api-proxy-logs/token-usage.jsonl
+/tmp/gh-aw/sandbox/firewall/audit/api-proxy-logs/model-routing.jsonl
+/tmp/gh-aw/sandbox/firewall/audit/api-proxy-logs/adaptive-selection.jsonl
+/tmp/gh-aw/awf-resolved-config.json
+
+2026-12-27T13:50:19.5228409Z   if-no-files-found: ignore
+2026-12-27T13:50:19.5228618Z   retention-days: 0
+2026-12-27T13:50:19.5228815Z   compression-level: 6
+2026-12-27T13:50:19.5229004Z   overwrite: false
+2026-12-27T13:50:19.5229208Z   include-hidden-files: false
+2026-12-27T13:50:19.5229556Z   archive: true
+2026-12-27T13:50:19.5229796Z env:
+2026-12-27T13:50:19.5229973Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-27T13:50:19.5230198Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-27T13:50:19.5230405Z   GH_AW_OTEL_METRICS: true
+2026-12-27T13:50:19.5230640Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-27T13:50:19.5231346Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=MR-KH21/skills-agentic-workflows-that-read-the-room,gh-aw.run.id=52117941598,github.run_id=52117941598,gh-aw.engine.id=copilot
+2026-12-27T13:50:19.5232039Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-27T13:50:19.5232250Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-27T13:50:19.5232454Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-27T13:50:19.5232673Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-27T13:50:19.5232924Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-27T13:50:19.5233126Z   DEFAULT_BRANCH: main
+2026-12-27T13:50:19.5233487Z   GH_AW_ASSETS_ALLOWED_EXTS: 
+2026-12-27T13:50:19.5233682Z   GH_AW_ASSETS_BRANCH: 
+2026-12-27T13:50:19.5233881Z   GH_AW_ASSETS_MAX_SIZE_KB: 0
+2026-12-27T13:50:19.5234112Z   GH_AW_MCP_LOG_DIR: /tmp/gh-aw/mcp-logs/safeoutputs
+2026-12-27T13:50:19.5234380Z   GH_AW_OBJECT_PACK_FETCH_DEPTHS: 
+2026-12-27T13:50:19.5234598Z   GH_AW_OBJECT_PACK_MAX_BYTES: 
+2026-12-27T13:50:19.5234810Z   GH_AW_OBJECT_PACK_MAX_OBJECTS: 
+2026-12-27T13:50:19.5235028Z   GH_AW_OBJECT_PACK_TIMEOUT_MS: 
+2026-12-27T13:50:19.5235242Z   GH_AW_PR_HEAD_BASE_BRANCH: 
+2026-12-27T13:50:19.5235444Z   GH_AW_PR_HEAD_BASE_PR_NUMBER: 
+2026-12-27T13:50:19.5235658Z   GH_AW_PR_HEAD_BASE_REF: 
+2026-12-27T13:50:19.5235854Z   GH_AW_PR_HEAD_BASE_REPO: 
+2026-12-27T13:50:19.5236062Z   GH_AW_PR_HEAD_BASE_SHA: 
+2026-12-27T13:50:19.5236253Z   GH_AW_PR_HEAD_REPO: 
+2026-12-27T13:50:19.5236449Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-27T13:50:19.5236638Z   GH_AW_TARGET_REPO_SLUG: 
+2026-12-27T13:50:19.5236860Z   GH_AW_WORKFLOW_ID_SANITIZED: updategithubinfo
+2026-12-27T13:50:19.5237194Z   GH_AW_NODE: /home/runner/actions-runner/extracted/externals/node24/bin/node
+2026-12-27T13:50:19.5237552Z   GITHUB_AW_OTEL_TRACE_ID: eda896158a12a8d7519a1cb9c911c3c1
+2026-12-27T13:50:19.5237842Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 2d35d89f3ff02ac5
+2026-12-27T13:50:19.5238099Z   GITHUB_AW_OTEL_JOB_START_MS: 1798379348868
+2026-12-27T13:50:19.5238357Z   GH_AW_RUNTIME_TMP_DIR: /tmp/gh-aw-runtime-aWwJog
+2026-12-27T13:50:19.5238620Z   GH_AW_RUNTIME_TMP_ID: 66305:8545103:1001
+2026-12-27T13:50:19.5238856Z   TMPDIR: /tmp/gh-aw-runtime-aWwJog
+2026-12-27T13:50:19.5239379Z   GH_AW_COPILOT_SDK_MCP_CONFIG_SHA256: 97be40b751678eab2a1975d0e7c6d0a48fd1cd26c8a98daa4bf8746355db4eda
+2026-12-27T13:50:19.5240040Z   AWF_TOKEN_USAGE_LOG: /tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs/token-usage.jsonl
+2026-12-27T13:50:19.5240418Z   GH_AW_AGENT_OUTPUT: /tmp/gh-aw/agent_output.json
+2026-12-27T13:50:19.5240660Z ##[endgroup]
+2026-12-27T13:50:19.6573444Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-27T13:50:19.6578064Z The least common ancestor is /tmp/gh-aw. This will be the root directory of the artifact
+2026-12-27T13:50:19.6578716Z With the provided path, there will be 6 files uploaded
+2026-12-27T13:50:19.6579335Z Artifact name is valid!
+2026-12-27T13:50:19.6579810Z Root directory input is valid!
+2026-12-27T13:50:19.9089376Z Uploading artifact: agent-output-fallback.zip
+2026-12-27T13:50:19.9117755Z Beginning upload of artifact content to blob storage
+2026-12-27T13:50:20.0718007Z Uploaded bytes 1714
+2026-12-27T13:50:20.1090263Z Finished uploading artifact content to blob storage!
+2026-12-27T13:50:20.1091061Z SHA256 digest of uploaded artifact is 22e1c2f94c52bf43553153a1f745eff1482ea805b46d22e293e3c7c059e16b56
+2026-12-27T13:50:20.1091512Z Finalizing artifact upload
+2026-12-27T13:50:20.4640727Z Artifact agent-output-fallback successfully finalized. Artifact ID 17979232538
+2026-12-27T13:50:20.4641668Z Artifact agent-output-fallback has been successfully uploaded! Final size is 1714 bytes. Artifact ID is 17979232538
+2026-12-27T13:50:20.4644308Z Artifact download URL: https://github.com/MR-KH21/skills-agentic-workflows-that-read-the-room/actions/runs/52117941598/artifacts/17979232538

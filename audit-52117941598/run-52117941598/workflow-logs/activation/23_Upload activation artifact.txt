@@ -1,0 +1,55 @@
+﻿2026-12-27T13:48:46.7465023Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-27T13:48:46.7497596Z with:
+2026-12-27T13:48:46.7498217Z   name: activation
+2026-12-27T13:48:46.7498564Z   include-hidden-files: true
+2026-12-27T13:48:46.7500185Z   path: /tmp/gh-aw/aw_info.json
+/tmp/gh-aw/models.json
+/tmp/gh-aw/aw-prompts/prompt.txt
+/tmp/gh-aw/aw-prompts/system.txt
+/tmp/gh-aw/aw-prompts/user.txt
+/tmp/gh-aw/aw-prompts/prompt-template.txt
+/tmp/gh-aw/aw-prompts/prompt-import-tree.json
+/tmp/gh-aw/aw-prompts/prompt-literal-values.json
+/tmp/gh-aw/github_rate_limits.jsonl
+/tmp/gh-aw/base
+/tmp/gh-aw/.github/agents
+/tmp/gh-aw/.github/skills
+/tmp/gh-aw/skill_inventory.json
+
+2026-12-27T13:48:46.7501941Z   if-no-files-found: ignore
+2026-12-27T13:48:46.7502250Z   retention-days: 1
+2026-12-27T13:48:46.7502532Z   compression-level: 6
+2026-12-27T13:48:46.7502817Z   overwrite: false
+2026-12-27T13:48:46.7505657Z   archive: true
+2026-12-27T13:48:46.7505940Z env:
+2026-12-27T13:48:46.7516837Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-27T13:48:46.7517498Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-27T13:48:46.7517820Z   GH_AW_OTEL_METRICS: true
+2026-12-27T13:48:46.7519292Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-27T13:48:46.7521100Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=MR-KH21/skills-agentic-workflows-that-read-the-room,gh-aw.run.id=52117941598,github.run_id=52117941598,gh-aw.engine.id=copilot
+2026-12-27T13:48:46.7549340Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-27T13:48:46.7549727Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-27T13:48:46.7550048Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-27T13:48:46.7550392Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-27T13:48:46.7550913Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-27T13:48:46.7551350Z   GH_AW_MAX_DAILY_AI_CREDITS: 5000
+2026-12-27T13:48:46.7551684Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-27T13:48:46.7552138Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-27T13:48:46.7552691Z   GITHUB_AW_OTEL_TRACE_ID: eda896158a12a8d7519a1cb9c911c3c1
+2026-12-27T13:48:46.7553144Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: d8fe66086cb58ebc
+2026-12-27T13:48:46.7553533Z   GITHUB_AW_OTEL_JOB_START_MS: 1798379306842
+2026-12-27T13:48:46.7554024Z ##[endgroup]
+2026-12-27T13:48:48.1342420Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-27T13:48:48.1345680Z The least common ancestor is /tmp/gh-aw. This will be the root directory of the artifact
+2026-12-27T13:48:48.1346270Z With the provided path, there will be 11 files uploaded
+2026-12-27T13:48:48.1346882Z Artifact name is valid!
+2026-12-27T13:48:48.1347196Z Root directory input is valid!
+2026-12-27T13:48:48.6786269Z Uploading artifact: activation.zip
+2026-12-27T13:48:48.7901416Z Beginning upload of artifact content to blob storage
+2026-12-27T13:48:50.0796015Z Uploaded bytes 673536
+2026-12-27T13:48:50.1353777Z Finished uploading artifact content to blob storage!
+2026-12-27T13:48:50.1359497Z SHA256 digest of uploaded artifact is 6e6c6d95c5a6cd9561b35708b0419f45cb2d469d4e276c7cbe4445391343a038
+2026-12-27T13:48:50.1397703Z Finalizing artifact upload
+2026-12-27T13:48:50.6018510Z Artifact activation successfully finalized. Artifact ID 17978799515
+2026-12-27T13:48:50.6019489Z Artifact activation has been successfully uploaded! Final size is 673536 bytes. Artifact ID is 17978799515
+2026-12-27T13:48:50.6024594Z Artifact download URL: https://github.com/MR-KH21/skills-agentic-workflows-that-read-the-room/actions/runs/52117941598/artifacts/17978799515

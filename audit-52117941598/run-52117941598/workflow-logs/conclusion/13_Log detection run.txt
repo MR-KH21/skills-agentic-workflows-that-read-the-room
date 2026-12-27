@@ -1,0 +1,53 @@
+﻿2026-12-27T13:52:06.7469090Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-12-27T13:52:06.7469939Z with:
+2026-12-27T13:52:06.7474256Z   github-token: ***
+2026-12-27T13:52:06.7476675Z   script: const path = require('path');
+const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
+const { setupGlobals } = require(path.join(actionsDir, 'setup_globals.cjs'));
+setupGlobals(core, github, context, exec, io, getOctokit);
+const { main } = require(path.join(actionsDir, 'handle_detection_runs.cjs'));
+await main();
+
+2026-12-27T13:52:06.7478888Z   debug: false
+2026-12-27T13:52:06.7479377Z   user-agent: actions/github-script
+2026-12-27T13:52:06.7479950Z   result-encoding: json
+2026-12-27T13:52:06.7480443Z   retries: 0
+2026-12-27T13:52:06.7480950Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-12-27T13:52:06.7481555Z env:
+2026-12-27T13:52:06.7481996Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-27T13:52:06.7482552Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-27T13:52:06.7483082Z   GH_AW_OTEL_METRICS: true
+2026-12-27T13:52:06.7483678Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-27T13:52:06.7485522Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=MR-KH21/skills-agentic-workflows-that-read-the-room,gh-aw.run.id=52117941598,github.run_id=52117941598,gh-aw.engine.id=copilot
+2026-12-27T13:52:06.7487154Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-27T13:52:06.7487704Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-27T13:52:06.7488228Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-27T13:52:06.7488820Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-27T13:52:06.7489458Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-27T13:52:06.7490556Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-27T13:52:06.7494327Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-27T13:52:06.7496148Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-27T13:52:06.7497147Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-27T13:52:06.7497881Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-27T13:52:06.7498800Z   GITHUB_AW_OTEL_TRACE_ID: eda896158a12a8d7519a1cb9c911c3c1
+2026-12-27T13:52:06.7499548Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: cfc09d1df081bcf1
+2026-12-27T13:52:06.7500205Z   GITHUB_AW_OTEL_JOB_START_MS: 1798379524183
+2026-12-27T13:52:06.7500874Z   GH_AW_AGENT_OUTPUT: /tmp/gh-aw/agent_output.json
+2026-12-27T13:52:06.7501632Z   GH_AW_WORKFLOW_NAME: update-github-info
+2026-12-27T13:52:06.7502870Z   GH_AW_WORKFLOW_SOURCE_URL: https://github.com/MR-KH21/skills-agentic-workflows-that-read-the-room/blob/main/.github/workflows/update-github-info.md
+2026-12-27T13:52:06.7504490Z   GH_AW_RUN_URL: https://github.com/MR-KH21/skills-agentic-workflows-that-read-the-room/actions/runs/52117941598
+2026-12-27T13:52:06.7505663Z   GH_AW_DETECTION_CONCLUSION: warning
+2026-12-27T13:52:06.7506253Z   GH_AW_DETECTION_REASON: agent_failure
+2026-12-27T13:52:06.7506852Z   GH_AW_DETECTION_THREAT_KINDS: 
+2026-12-27T13:52:06.7507415Z   GH_AW_DETECTION_MODELS: []
+2026-12-27T13:52:06.7507991Z   GH_AW_DETECTION_MODEL_NAMES_UNAVAILABLE: false
+2026-12-27T13:52:06.7508626Z   GH_AW_RUN_DETECTION: true
+2026-12-27T13:52:06.7509134Z ##[endgroup]
+2026-12-27T13:52:06.9251666Z Detection conclusion: warning
+2026-12-27T13:52:06.9257721Z Detection category: detector_execution_failure
+2026-12-27T13:52:06.9261174Z Workflow name: update-github-info
+2026-12-27T13:52:06.9264369Z Run URL: https://github.com/MR-KH21/skills-agentic-workflows-that-read-the-room/actions/runs/52117941598
+2026-12-27T13:52:06.9268228Z Detection problem detected (warning), posting to tracking issue
+2026-12-27T13:52:06.9278090Z Searching for detection runs issue: "[aw] Detection Runs"
+2026-12-27T13:52:07.3136988Z Found existing detection runs issue #4: https://github.com/MR-KH21/skills-agentic-workflows-that-read-the-room/issues/4
+2026-12-27T13:52:07.8109654Z ✓ Posted detection run comment to issue #4
