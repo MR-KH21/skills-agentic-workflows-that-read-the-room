@@ -1,0 +1,261 @@
+﻿2026-12-27T13:49:36.9211826Z ##[group]Run set -eo pipefail
+2026-12-27T13:49:36.9212395Z [36;1mset -eo pipefail[0m
+2026-12-27T13:49:36.9212768Z [36;1mmkdir -p "${RUNNER_TEMP}/gh-aw/mcp-config"[0m
+2026-12-27T13:49:36.9213307Z [36;1mif [ -n "${GITHUB_EVENT_PATH:-}" ] && [ -r "${GITHUB_EVENT_PATH}" ]; then[0m
+2026-12-27T13:49:36.9213995Z [36;1m  GH_AW_SAFEOUTPUTS_EVENT_PATH="${RUNNER_TEMP}/gh-aw/safeoutputs/github_event.json"[0m
+2026-12-27T13:49:36.9214649Z [36;1m  cp "${GITHUB_EVENT_PATH}" "${GH_AW_SAFEOUTPUTS_EVENT_PATH}"[0m
+2026-12-27T13:49:36.9215213Z [36;1m  export GITHUB_EVENT_PATH="${GH_AW_SAFEOUTPUTS_EVENT_PATH}"[0m
+2026-12-27T13:49:36.9215656Z [36;1mfi[0m
+2026-12-27T13:49:36.9215896Z [36;1m[0m
+2026-12-27T13:49:36.9216339Z [36;1m# Export gateway environment variables for MCP config and gateway script[0m
+2026-12-27T13:49:36.9216890Z [36;1mexport MCP_GATEWAY_PORT="8080"[0m
+2026-12-27T13:49:36.9217286Z [36;1mexport MCP_GATEWAY_DOMAIN="awmg-mcpg"[0m
+2026-12-27T13:49:36.9217725Z [36;1mexport MCP_GATEWAY_HOST_DOMAIN="localhost"[0m
+2026-12-27T13:49:36.9218544Z [36;1mMCP_GATEWAY_AGENT_ID=$(openssl rand -base64 45 | tr -d '/+=')[0m
+2026-12-27T13:49:36.9219081Z [36;1mecho "::add-mask::${MCP_GATEWAY_AGENT_ID}"[0m
+2026-12-27T13:49:36.9219954Z [36;1mexport MCP_GATEWAY_AGENT_ID[0m
+2026-12-27T13:49:36.9220448Z [36;1mexport MCP_GATEWAY_PAYLOAD_DIR="/tmp/gh-aw/mcp-payloads"[0m
+2026-12-27T13:49:36.9220961Z [36;1mmkdir -p "${MCP_GATEWAY_PAYLOAD_DIR}"[0m
+2026-12-27T13:49:36.9221455Z [36;1mexport MCP_GATEWAY_PAYLOAD_SIZE_THRESHOLD="524288"[0m
+2026-12-27T13:49:36.9222422Z [36;1mexport MCP_GATEWAY_ALLOWED_MOUNT_ROOTS="${GITHUB_WORKSPACE}:rw,${RUNNER_TEMP}/gh-aw:ro,${RUNNER_TEMP}/gh-aw/safeoutputs:rw,/opt:ro,/tmp:rw,/usr/bin/gh:ro"[0m
+2026-12-27T13:49:36.9223425Z [36;1mexport GH_AW_PR_HEAD_BASE_BRANCH="${GH_AW_PR_HEAD_BASE_BRANCH:-}"[0m
+2026-12-27T13:49:36.9224041Z [36;1mexport GH_AW_PR_HEAD_BASE_SHA="${GH_AW_PR_HEAD_BASE_SHA:-}"[0m
+2026-12-27T13:49:36.9224641Z [36;1mexport GH_AW_PR_HEAD_BASE_REPO="${GH_AW_PR_HEAD_BASE_REPO:-}"[0m
+2026-12-27T13:49:36.9225306Z [36;1mexport GH_AW_PR_HEAD_BASE_PR_NUMBER="${GH_AW_PR_HEAD_BASE_PR_NUMBER:-}"[0m
+2026-12-27T13:49:36.9225934Z [36;1mexport GH_AW_PR_HEAD_BASE_REF="${GH_AW_PR_HEAD_BASE_REF:-}"[0m
+2026-12-27T13:49:36.9226459Z [36;1mexport GH_AW_PR_HEAD_REPO="${GH_AW_PR_HEAD_REPO:-}"[0m
+2026-12-27T13:49:36.9227045Z [36;1mexport GH_AW_TARGET_REPO_SLUG="${GH_AW_TARGET_REPO_SLUG:-}"[0m
+2026-12-27T13:49:36.9227526Z [36;1mexport GH_AW_ENGINE="copilot"[0m
+2026-12-27T13:49:36.9227885Z [36;1mexport GH_AW_WEB_FETCH_MCP=1[0m
+2026-12-27T13:49:36.9228245Z [36;1mexport GH_AW_WEB_FETCH_MCP_NVX=0[0m
+2026-12-27T13:49:36.9228674Z [36;1mMCP_GATEWAY_UID=$(id -u 2>/dev/null || echo '0')[0m
+2026-12-27T13:49:36.9229151Z [36;1mMCP_GATEWAY_GID=$(id -g 2>/dev/null || echo '0')[0m
+2026-12-27T13:49:36.9229835Z [36;1msource "${RUNNER_TEMP}/gh-aw/actions/resolve_docker_socket_gid.sh"[0m
+2026-12-27T13:49:36.9238926Z [36;1mexport MCP_GATEWAY_DOCKER_COMMAND='docker run -i --rm --network bridge -p 127.0.0.1:'"${MCP_GATEWAY_PORT}"':'"${MCP_GATEWAY_PORT}"' --name awmg-mcpg --add-host host.docker.internal:host-gateway --user '"${MCP_GATEWAY_UID}"':'"${MCP_GATEWAY_GID}"' --group-add '"${DOCKER_SOCK_GID}"' -v '"${DOCKER_SOCK_PATH}"':/var/run/docker.sock -e MCP_GATEWAY_PORT -e MCP_GATEWAY_DOMAIN -e MCP_GATEWAY_AGENT_ID -e MCP_GATEWAY_PAYLOAD_DIR -e MCP_GATEWAY_PAYLOAD_SIZE_THRESHOLD -e DOCKER_HOST=unix:///var/run/docker.sock -e DEBUG -e MCP_GATEWAY_LOG_DIR -e GH_AW_MCP_LOG_DIR -e GH_AW_SAFE_OUTPUTS -e GH_AW_SAFE_OUTPUTS_CONFIG_PATH -e GH_AW_SAFE_OUTPUTS_TOOLS_PATH -e GH_AW_TARGET_REPO_SLUG -e GH_AW_PR_HEAD_BASE_BRANCH -e GH_AW_PR_HEAD_BASE_SHA -e GH_AW_PR_HEAD_BASE_REPO -e GH_AW_PR_HEAD_BASE_PR_NUMBER -e GH_AW_PR_HEAD_BASE_REF -e GH_AW_PR_HEAD_REPO -e GH_AW_POLICY_ALLOW_CREATE_PULL_REQUEST -e GH_AW_OBJECT_PACK_MAX_BYTES -e GH_AW_OBJECT_PACK_MAX_OBJECTS -e GH_AW_OBJECT_PACK_TIMEOUT_MS -e GH_AW_OBJECT_PACK_FETCH_DEPTHS -e GH_AW_ASSETS_BRANCH -e GH_AW_ASSETS_MAX_SIZE_KB -e GH_AW_ASSETS_ALLOWED_EXTS -e DEFAULT_BRANCH -e GITHUB_MCP_SERVER_TOKEN -e GITHUB_MCP_GUARD_MIN_INTEGRITY -e GITHUB_MCP_GUARD_REPOS -e GH_AW_SINK_VISIBILITY -e GITHUB_REPOSITORY -e GITHUB_SERVER_URL -e GITHUB_SHA -e GITHUB_WORKSPACE -e GITHUB_TOKEN -e GITHUB_RUN_ID -e GITHUB_RUN_NUMBER -e GITHUB_RUN_ATTEMPT -e GITHUB_JOB -e GITHUB_ACTION -e GITHUB_EVENT_NAME -e GITHUB_EVENT_PATH -e GITHUB_ACTOR -e GITHUB_ACTOR_ID -e GITHUB_TRIGGERING_ACTOR -e GITHUB_WORKFLOW -e GITHUB_WORKFLOW_REF -e GITHUB_WORKFLOW_SHA -e GITHUB_REF -e GITHUB_REF_NAME -e GITHUB_REF_TYPE -e GITHUB_HEAD_REF -e GITHUB_BASE_REF -e RUNNER_TEMP -e RUNNER_TOOL_CACHE -e MCP_GATEWAY_ALLOWED_MOUNT_ROOTS -e GITHUB_AW_OTEL_TRACE_ID -e GITHUB_AW_OTEL_PARENT_SPAN_ID -e OTEL_EXPORTER_OTLP_HEADERS -v /tmp/gh-aw/mcp-payloads:/tmp/gh-aw/mcp-payloads:rw -v /opt:/opt:ro -v /tmp:/tmp:rw -v '"${GITHUB_WORKSPACE}"':'"${GITHUB_WORKSPACE}"':rw -v '"${RUNNER_TEMP}"'/gh-aw/safeoutputs:'"${RUNNER_TEMP}"'/gh-aw/safeoutputs:rw ghcr.io/github/gh-aw-mcpg:v0.5.17@sha256:729e3f7660f5111f89141e4f1797b3a96020cbcd581978482fb072e78e69a343'[0m
+2026-12-27T13:49:36.9248772Z [36;1m[0m
+2026-12-27T13:49:36.9249046Z [36;1mmkdir -p "$HOME/.copilot"[0m
+2026-12-27T13:49:36.9249687Z [36;1mGH_AW_NODE=$(which node 2>/dev/null || command -v node 2>/dev/null || echo node)[0m
+2026-12-27T13:49:36.9250528Z [36;1mcat << GH_AW_MCP_CONFIG_0c62e877d6c0ba3a_EOF | "$GH_AW_NODE" "${RUNNER_TEMP}/gh-aw/actions/start_mcp_gateway.cjs"[0m
+2026-12-27T13:49:36.9251174Z [36;1m{[0m
+2026-12-27T13:49:36.9251438Z [36;1m  "mcpServers": {[0m
+2026-12-27T13:49:36.9251742Z [36;1m    "github": {[0m
+2026-12-27T13:49:36.9252040Z [36;1m      "type": "stdio",[0m
+2026-12-27T13:49:36.9252465Z [36;1m      "container": "ghcr.io/github/github-mcp-server:v2.3.0",[0m
+2026-12-27T13:49:36.9252927Z [36;1m      "env": {[0m
+2026-12-27T13:49:36.9253249Z [36;1m        "GITHUB_FEATURES": "fields_param",[0m
+2026-12-27T13:49:36.9253668Z [36;1m        "GITHUB_HOST": "${GITHUB_SERVER_URL}",[0m
+2026-12-27T13:49:36.9254197Z [36;1m        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_MCP_SERVER_TOKEN}",[0m
+2026-12-27T13:49:36.9254711Z [36;1m        "GITHUB_READ_ONLY": "1",[0m
+2026-12-27T13:49:36.9255165Z [36;1m        "GITHUB_TOOLSETS": "context,repos,issues,pull_requests"[0m
+2026-12-27T13:49:36.9255620Z [36;1m      },[0m
+2026-12-27T13:49:36.9255894Z [36;1m      "guard-policies": {[0m
+2026-12-27T13:49:36.9256233Z [36;1m        "allow-only": {[0m
+2026-12-27T13:49:36.9256658Z [36;1m          "min-integrity": "$GITHUB_MCP_GUARD_MIN_INTEGRITY",[0m
+2026-12-27T13:49:36.9257140Z [36;1m          "repos": "$GITHUB_MCP_GUARD_REPOS"[0m
+2026-12-27T13:49:36.9257512Z [36;1m        }[0m
+2026-12-27T13:49:36.9257778Z [36;1m      }[0m
+2026-12-27T13:49:36.9258026Z [36;1m    },[0m
+2026-12-27T13:49:36.9258288Z [36;1m    "safeoutputs": {[0m
+2026-12-27T13:49:36.9258612Z [36;1m      "type": "stdio",[0m
+2026-12-27T13:49:36.9259306Z [36;1m      "container": "ghcr.io/github/gh-aw-node@sha256:1ee08ba84b321ff231ca905b73e6e7da8f5fd177bcc6433a56631fce2b5a0f2f",[0m
+2026-12-27T13:49:36.9260991Z [36;1m      "mounts": ["\${GITHUB_WORKSPACE}:\${GITHUB_WORKSPACE}:rw", "${RUNNER_TEMP}/gh-aw/safeoutputs:${RUNNER_TEMP}/gh-aw/safeoutputs:rw", "/tmp/gh-aw:/tmp/gh-aw:rw"],[0m
+2026-12-27T13:49:36.9261906Z [36;1m      "args": ["-w", "\${GITHUB_WORKSPACE}"],[0m
+2026-12-27T13:49:36.9262300Z [36;1m      "entrypoint": "sh",[0m
+2026-12-27T13:49:36.9262858Z [36;1m      "entrypointArgs": ["-c", "sh ${RUNNER_TEMP}/gh-aw/safeoutputs/start_safe_outputs_mcp.sh"],[0m
+2026-12-27T13:49:36.9263447Z [36;1m      "env": {[0m
+2026-12-27T13:49:36.9263742Z [36;1m        "DEBUG": "\${DEBUG}",[0m
+2026-12-27T13:49:36.9264124Z [36;1m        "DEFAULT_BRANCH": "\${DEFAULT_BRANCH}",[0m
+2026-12-27T13:49:36.9264649Z [36;1m        "GH_AW_ASSETS_ALLOWED_EXTS": "\${GH_AW_ASSETS_ALLOWED_EXTS}",[0m
+2026-12-27T13:49:36.9265180Z [36;1m        "GH_AW_ASSETS_BRANCH": "\${GH_AW_ASSETS_BRANCH}",[0m
+2026-12-27T13:49:36.9265704Z [36;1m        "GH_AW_ASSETS_MAX_SIZE_KB": "\${GH_AW_ASSETS_MAX_SIZE_KB}",[0m
+2026-12-27T13:49:36.9266458Z [36;1m        "GH_AW_MCP_LOG_DIR": "\${GH_AW_MCP_LOG_DIR}",[0m
+2026-12-27T13:49:36.9266922Z [36;1m        "GH_AW_SAFE_OUTPUTS": "\${GH_AW_SAFE_OUTPUTS}",[0m
+2026-12-27T13:49:36.9267527Z [36;1m        "GH_AW_SAFE_OUTPUTS_CONFIG_PATH": "\${GH_AW_SAFE_OUTPUTS_CONFIG_PATH}",[0m
+2026-12-27T13:49:36.9268209Z [36;1m        "GH_AW_SAFE_OUTPUTS_TOOLS_PATH": "\${GH_AW_SAFE_OUTPUTS_TOOLS_PATH}",[0m
+2026-12-27T13:49:36.9268797Z [36;1m        "GH_AW_TARGET_REPO_SLUG": "\${GH_AW_TARGET_REPO_SLUG}",[0m
+2026-12-27T13:49:36.9269559Z [36;1m        "GH_AW_POLICY_ALLOW_CREATE_PULL_REQUEST": "\${GH_AW_POLICY_ALLOW_CREATE_PULL_REQUEST}",[0m
+2026-12-27T13:49:36.9270260Z [36;1m        "GH_AW_PR_HEAD_BASE_BRANCH": "\${GH_AW_PR_HEAD_BASE_BRANCH}",[0m
+2026-12-27T13:49:36.9270805Z [36;1m        "GH_AW_PR_HEAD_BASE_SHA": "\${GH_AW_PR_HEAD_BASE_SHA}",[0m
+2026-12-27T13:49:36.9271333Z [36;1m        "GH_AW_PR_HEAD_BASE_REPO": "\${GH_AW_PR_HEAD_BASE_REPO}",[0m
+2026-12-27T13:49:36.9272068Z [36;1m        "GH_AW_PR_HEAD_BASE_PR_NUMBER": "\${GH_AW_PR_HEAD_BASE_PR_NUMBER}",[0m
+2026-12-27T13:49:36.9272646Z [36;1m        "GH_AW_PR_HEAD_BASE_REF": "\${GH_AW_PR_HEAD_BASE_REF}",[0m
+2026-12-27T13:49:36.9273136Z [36;1m        "GH_AW_PR_HEAD_REPO": "\${GH_AW_PR_HEAD_REPO}",[0m
+2026-12-27T13:49:36.9273613Z [36;1m        "GITHUB_EVENT_NAME": "\${GITHUB_EVENT_NAME}",[0m
+2026-12-27T13:49:36.9274083Z [36;1m        "GITHUB_EVENT_PATH": "\${GITHUB_EVENT_PATH}",[0m
+2026-12-27T13:49:36.9274542Z [36;1m        "GITHUB_REPOSITORY": "\${GITHUB_REPOSITORY}",[0m
+2026-12-27T13:49:36.9274964Z [36;1m        "GITHUB_SHA": "\${GITHUB_SHA}",[0m
+2026-12-27T13:49:36.9275373Z [36;1m        "GITHUB_TOKEN": "\${GITHUB_TOKEN}",[0m
+2026-12-27T13:49:36.9275799Z [36;1m        "GITHUB_WORKSPACE": "\${GITHUB_WORKSPACE}",[0m
+2026-12-27T13:49:36.9276229Z [36;1m        "RUNNER_TEMP": "\${RUNNER_TEMP}",[0m
+2026-12-27T13:49:36.9276726Z [36;1m        "GH_AW_OBJECT_PACK_MAX_BYTES": "\${GH_AW_OBJECT_PACK_MAX_BYTES}",[0m
+2026-12-27T13:49:36.9277349Z [36;1m        "GH_AW_OBJECT_PACK_MAX_OBJECTS": "\${GH_AW_OBJECT_PACK_MAX_OBJECTS}",[0m
+2026-12-27T13:49:36.9277970Z [36;1m        "GH_AW_OBJECT_PACK_TIMEOUT_MS": "\${GH_AW_OBJECT_PACK_TIMEOUT_MS}",[0m
+2026-12-27T13:49:36.9278591Z [36;1m        "GH_AW_OBJECT_PACK_FETCH_DEPTHS": "\${GH_AW_OBJECT_PACK_FETCH_DEPTHS}"[0m
+2026-12-27T13:49:36.9279066Z [36;1m      },[0m
+2026-12-27T13:49:36.9279352Z [36;1m      "guard-policies": {[0m
+2026-12-27T13:49:36.9279821Z [36;1m        "write-sink": {[0m
+2026-12-27T13:49:36.9280143Z [36;1m          "accept": [[0m
+2026-12-27T13:49:36.9280437Z [36;1m            "*"[0m
+2026-12-27T13:49:36.9280723Z [36;1m          ],[0m
+2026-12-27T13:49:36.9281068Z [36;1m          "sink-visibility": "${GH_AW_SINK_VISIBILITY}"[0m
+2026-12-27T13:49:36.9281470Z [36;1m        }[0m
+2026-12-27T13:49:36.9281726Z [36;1m      }[0m
+2026-12-27T13:49:36.9281970Z [36;1m    }[0m
+2026-12-27T13:49:36.9282210Z [36;1m  },[0m
+2026-12-27T13:49:36.9282464Z [36;1m  "gateway": {[0m
+2026-12-27T13:49:36.9282788Z [36;1m    "port": $MCP_GATEWAY_PORT,[0m
+2026-12-27T13:49:36.9283178Z [36;1m    "domain": "${MCP_GATEWAY_DOMAIN}",[0m
+2026-12-27T13:49:36.9283570Z [36;1m    "agentId": "${MCP_GATEWAY_AGENT_ID}",[0m
+2026-12-27T13:49:36.9283996Z [36;1m    "payloadDir": "${MCP_GATEWAY_PAYLOAD_DIR}",[0m
+2026-12-27T13:49:36.9284403Z [36;1m    "startupTimeout": 120,[0m
+2026-12-27T13:49:36.9284733Z [36;1m    "opentelemetry": {[0m
+2026-12-27T13:49:36.9285119Z [36;1m      "endpoint": "${OTEL_EXPORTER_OTLP_ENDPOINT}",[0m
+2026-12-27T13:49:36.9285563Z [36;1m      "traceId": "${GITHUB_AW_OTEL_TRACE_ID}",[0m
+2026-12-27T13:49:36.9285997Z [36;1m      "spanId": "${GITHUB_AW_OTEL_PARENT_SPAN_ID}"[0m
+2026-12-27T13:49:36.9286380Z [36;1m    }[0m
+2026-12-27T13:49:36.9286623Z [36;1m  }[0m
+2026-12-27T13:49:36.9286857Z [36;1m}[0m
+2026-12-27T13:49:36.9287133Z [36;1mGH_AW_MCP_CONFIG_0c62e877d6c0ba3a_EOF[0m
+2026-12-27T13:49:36.9324696Z shell: /usr/bin/bash -e {0}
+2026-12-27T13:49:36.9325011Z env:
+2026-12-27T13:49:36.9325405Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-27T13:49:36.9325628Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-27T13:49:36.9325923Z   GH_AW_OTEL_METRICS: true
+2026-12-27T13:49:36.9326153Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-27T13:49:36.9326997Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=MR-KH21/skills-agentic-workflows-that-read-the-room,gh-aw.run.id=52117941598,github.run_id=52117941598,gh-aw.engine.id=copilot
+2026-12-27T13:49:36.9327769Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-27T13:49:36.9327993Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-27T13:49:36.9328269Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-27T13:49:36.9328497Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-27T13:49:36.9328747Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-27T13:49:36.9329028Z   DEFAULT_BRANCH: main
+2026-12-27T13:49:36.9329220Z   GH_AW_ASSETS_ALLOWED_EXTS: 
+2026-12-27T13:49:36.9329604Z   GH_AW_ASSETS_BRANCH: 
+2026-12-27T13:49:36.9329809Z   GH_AW_ASSETS_MAX_SIZE_KB: 0
+2026-12-27T13:49:36.9330175Z   GH_AW_MCP_LOG_DIR: /tmp/gh-aw/mcp-logs/safeoutputs
+2026-12-27T13:49:36.9330507Z   GH_AW_OBJECT_PACK_FETCH_DEPTHS: 
+2026-12-27T13:49:36.9330730Z   GH_AW_OBJECT_PACK_MAX_BYTES: 
+2026-12-27T13:49:36.9330942Z   GH_AW_OBJECT_PACK_MAX_OBJECTS: 
+2026-12-27T13:49:36.9331235Z   GH_AW_OBJECT_PACK_TIMEOUT_MS: 
+2026-12-27T13:49:36.9331460Z   GH_AW_PR_HEAD_BASE_BRANCH: 
+2026-12-27T13:49:36.9331663Z   GH_AW_PR_HEAD_BASE_PR_NUMBER: 
+2026-12-27T13:49:36.9331886Z   GH_AW_PR_HEAD_BASE_REF: 
+2026-12-27T13:49:36.9332140Z   GH_AW_PR_HEAD_BASE_REPO: 
+2026-12-27T13:49:36.9332348Z   GH_AW_PR_HEAD_BASE_SHA: 
+2026-12-27T13:49:36.9332607Z   GH_AW_PR_HEAD_REPO: 
+2026-12-27T13:49:36.9332860Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-27T13:49:36.9333054Z   GH_AW_TARGET_REPO_SLUG: 
+2026-12-27T13:49:36.9333266Z   GH_AW_WORKFLOW_ID_SANITIZED: updategithubinfo
+2026-12-27T13:49:36.9333664Z   GH_AW_NODE: /home/runner/actions-runner/extracted/externals/node24/bin/node
+2026-12-27T13:49:36.9334066Z   GITHUB_AW_OTEL_TRACE_ID: eda896158a12a8d7519a1cb9c911c3c1
+2026-12-27T13:49:36.9334441Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 2d35d89f3ff02ac5
+2026-12-27T13:49:36.9334761Z   GITHUB_AW_OTEL_JOB_START_MS: 1798379348868
+2026-12-27T13:49:36.9335030Z   GH_AW_RUNTIME_TMP_DIR: /tmp/gh-aw-runtime-aWwJog
+2026-12-27T13:49:36.9335282Z   GH_AW_RUNTIME_TMP_ID: 66305:8545103:1001
+2026-12-27T13:49:36.9335510Z   TMPDIR: /tmp/gh-aw-runtime-aWwJog
+2026-12-27T13:49:36.9335719Z   DEBUG: 
+2026-12-27T13:49:36.9335920Z   GH_AW_POLICY_ALLOW_CREATE_PULL_REQUEST: true
+2026-12-27T13:49:36.9336237Z   GH_AW_SAFE_OUTPUTS: /home/runner/work/_temp/gh-aw/safeoutputs/outputs.jsonl
+2026-12-27T13:49:36.9336647Z   GH_AW_SAFE_OUTPUTS_CONFIG_PATH: /home/runner/work/_temp/gh-aw/safeoutputs/config.json
+2026-12-27T13:49:36.9337071Z   GH_AW_SAFE_OUTPUTS_TOOLS_PATH: /home/runner/work/_temp/gh-aw/safeoutputs/tools.json
+2026-12-27T13:49:36.9337389Z   GH_AW_SINK_VISIBILITY: public
+2026-12-27T13:49:36.9337646Z   GITHUB_MCP_GUARD_MIN_INTEGRITY: approved
+2026-12-27T13:49:36.9338008Z   GITHUB_MCP_GUARD_REPOS: public
+2026-12-27T13:49:36.9341604Z   GITHUB_MCP_SERVER_TOKEN: ***
+2026-12-27T13:49:36.9344675Z   GITHUB_TOKEN: ***
+2026-12-27T13:49:36.9344945Z ##[endgroup]
+2026-12-27T13:49:37.0168839Z [info] === MCP Gateway Startup ===
+2026-12-27T13:49:37.0169617Z [info] Engine: copilot
+2026-12-27T13:49:37.0169982Z [info] Runner temp: /home/runner/work/_temp
+2026-12-27T13:49:37.0170351Z [info] Gateway port: 8080
+2026-12-27T13:49:37.0170677Z [info] Gateway domain: awmg-mcpg
+2026-12-27T13:49:37.0170991Z [info] 
+2026-12-27T13:49:37.0173184Z [info] Reading MCP configuration from stdin...
+2026-12-27T13:49:37.0175715Z [info] ⏱️  TIMING: Configuration read from stdin took 0ms
+2026-12-27T13:49:37.0176478Z [info] 
+2026-12-27T13:49:37.0180638Z [info] Validating gateway configuration...
+2026-12-27T13:49:37.0208645Z [info] Configuration validated successfully
+2026-12-27T13:49:37.0209720Z [info] ⏱️  TIMING: Configuration validation took 3ms
+2026-12-27T13:49:37.0210131Z [info] 
+2026-12-27T13:49:37.0215404Z [info] Cleaning up any stale awmg-mcpg container from a previous run...
+2026-12-27T13:49:37.0386989Z Removed stale awmg-mcpg container
+2026-12-27T13:49:37.0390680Z [info] 
+2026-12-27T13:49:37.0390990Z [info] Starting gateway container...
+2026-12-27T13:49:37.0391308Z [info] 
+2026-12-27T13:49:37.0431528Z [info] Gateway started with PID: 5356
+2026-12-27T13:49:37.0432520Z [info] ⏱️  TIMING: Gateway container launch took 4ms
+2026-12-27T13:49:37.0433092Z [info] Verifying gateway process is running...
+2026-12-27T13:49:37.0433569Z [info] Gateway process confirmed running (PID: 5356)
+2026-12-27T13:49:37.0434005Z [info] 
+2026-12-27T13:49:37.0434354Z [info] Waiting for gateway to initialize...
+2026-12-27T13:49:42.0489255Z [info] Checking if gateway process is still alive after initialization...
+2026-12-27T13:49:42.0490065Z [info] Gateway process is still running (PID: 5356)
+2026-12-27T13:49:42.0490452Z [info] 
+2026-12-27T13:49:42.0490704Z [info] Waiting for gateway to be ready...
+2026-12-27T13:49:42.0491829Z [info] Health endpoint: http://localhost:8080/health
+2026-12-27T13:49:42.0492366Z [info] (Note: MCP_GATEWAY_DOMAIN is 'awmg-mcpg' for container access)
+2026-12-27T13:49:42.0493244Z [info] Retrying up to 150 times with exponential backoff (250ms initial delay, capped at 1000ms, ~149s cumulative retry delay excluding request time)
+2026-12-27T13:49:42.0493914Z [info] 
+2026-12-27T13:49:42.0494165Z [info] === Health Check Progress ===
+2026-12-27T13:49:42.0494508Z [info] Attempt 1/150 (0s elapsed)...
+2026-12-27T13:49:42.0586803Z [warning] MCP gateway health check: retrying after attempt 1 in 500ms
+2026-12-27T13:49:42.5612644Z [warning] MCP gateway health check: retrying after attempt 2 in 1000ms
+2026-12-27T13:49:44.5656407Z [warning] MCP gateway health check: retrying after attempt 4 in 1000ms
+2026-12-27T13:49:48.5743802Z [info] ✓ Health check succeeded on attempt 8 (6s elapsed)
+2026-12-27T13:49:48.5744386Z [info] === End Health Check Progress ===
+2026-12-27T13:49:48.5745073Z [info] 
+2026-12-27T13:49:48.5745559Z [info] Final HTTP code: 200
+2026-12-27T13:49:48.5746027Z [info] Total attempts: 8
+2026-12-27T13:49:48.5768482Z [info] Health response body: {"status":"healthy","specVersion":"1.18.0","gatewayVersion":"v0.5.17","servers":{"github":{"status":"running","uptime":0},"safeoutputs":{"status":"running","uptime":2}}}
+2026-12-27T13:49:48.5770170Z [info] ⏱️  TIMING: Health check wait took 6526ms
+2026-12-27T13:49:48.5770724Z [info] Waiting for MCP gateway safeoutputs tool registration...
+2026-12-27T13:49:48.5904449Z [info] MCP gateway safeoutputs is ready with 5 tool(s) after 1 attempt(s)
+2026-12-27T13:49:48.5905213Z [info] ⏱️  TIMING: Safe outputs readiness wait took 16ms
+2026-12-27T13:49:48.5905526Z [info] Gateway is ready!
+2026-12-27T13:49:48.6433832Z [info] 
+2026-12-27T13:49:48.6434262Z [info] Reading gateway output configuration...
+2026-12-27T13:49:48.6434704Z [info] Gateway output received!
+2026-12-27T13:49:48.6435347Z [info] ⏱️  TIMING: Gateway output wait took 0ms
+2026-12-27T13:49:48.6435683Z [info] 
+2026-12-27T13:49:48.6436062Z [info] Converting gateway configuration to agent format...
+2026-12-27T13:49:48.6436523Z [info] Detected engine type: copilot
+2026-12-27T13:49:48.6436871Z [info] Using copilot converter...
+2026-12-27T13:49:48.6726054Z [info] Converting gateway configuration to Copilot format...
+2026-12-27T13:49:48.6727051Z [info] Input: /home/runner/work/_temp/gh-aw/mcp-config/gateway-output.json
+2026-12-27T13:49:48.6727568Z [info] Target domain: awmg-mcpg:8080
+2026-12-27T13:49:48.6738656Z [info] Servers: 3 included, -1 filtered (CLI-mounted)
+2026-12-27T13:49:48.6740178Z [info] Copilot configuration written to /home/runner/.copilot/mcp-config.json
+2026-12-27T13:49:48.6740759Z [info] Converted servers: github, safeoutputs, web-fetch
+2026-12-27T13:49:48.6781935Z [info] ⏱️  TIMING: Configuration conversion took 35ms
+2026-12-27T13:49:48.6782387Z [info] 
+2026-12-27T13:49:48.6782668Z [info] Checking MCP server functionality...
+2026-12-27T13:49:48.6783055Z [info] Running MCP server checks...
+2026-12-27T13:49:48.7059026Z [info] Checking MCP servers...
+2026-12-27T13:49:48.7060111Z [info] 
+2026-12-27T13:49:48.7062239Z [info] ⏱️  TIMING: Configuration validation took 1ms
+2026-12-27T13:49:48.7062629Z [info] 
+2026-12-27T13:49:48.7063283Z [info]   Attempting connection (timeout: 10s)...
+2026-12-27T13:49:48.7624086Z [info] ✓ github: connected
+2026-12-27T13:49:48.7630544Z [info] ⏱️  TIMING: Server check for github took 56ms
+2026-12-27T13:49:48.7631233Z [info] 
+2026-12-27T13:49:48.7631728Z [info]   Attempting connection (timeout: 10s)...
+2026-12-27T13:49:48.7920871Z [info] ✓ safeoutputs: connected
+2026-12-27T13:49:48.7940762Z [info] ⏱️  TIMING: Server check for safeoutputs took 29ms
+2026-12-27T13:49:48.7950081Z [info] 
+2026-12-27T13:49:48.7950690Z [info] ⏱️  TIMING: Overall MCP server checks took 87ms
+2026-12-27T13:49:48.7951297Z [info] 
+2026-12-27T13:49:48.7951798Z [info] ✓ All checks passed (2 succeeded, 0 skipped, 0 deferred)
+2026-12-27T13:49:48.8150377Z [info] ⏱️  TIMING: MCP server connectivity checks took 136ms
+2026-12-27T13:49:48.8151116Z [info] 
+2026-12-27T13:49:48.8151304Z [info] Saving MCP CLI manifest...
+2026-12-27T13:49:48.8155399Z [info] CLI manifest saved with 2 server(s): github, safeoutputs
+2026-12-27T13:49:48.8155796Z [info] 
+2026-12-27T13:49:48.8156079Z [info] Cleaning up gateway configuration file...
+2026-12-27T13:49:48.8156353Z [info] Gateway configuration file deleted
+2026-12-27T13:49:48.8156576Z [info] 
+2026-12-27T13:49:48.8156751Z [info] MCP gateway is running:
+2026-12-27T13:49:48.8157032Z [info]   - From host: http://localhost:8080
+2026-12-27T13:49:48.8157312Z [info]   - From containers: http://awmg-mcpg:8080
+2026-12-27T13:49:48.8157579Z [info] Gateway PID: 5356
+2026-12-27T13:49:48.8157887Z [info] ⏱️  TIMING: Overall gateway startup took 11798ms
+2026-12-27T13:49:48.8158149Z [info] 

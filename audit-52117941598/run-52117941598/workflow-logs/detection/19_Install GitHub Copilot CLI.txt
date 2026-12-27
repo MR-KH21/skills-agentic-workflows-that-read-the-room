@@ -1,0 +1,47 @@
+﻿2026-12-27T13:50:55.6391074Z ##[group]Run bash "${RUNNER_TEMP}/gh-aw/actions/install_copilot_cli.sh" 1.0.115 --checksums-sha256 ed34c70ab8194027aae48a728f80952fc10889bf4d81f21313b359acc8a8d034 --prefer-toolcache --cooldown-days 0
+2026-12-27T13:50:55.6392559Z [36;1mbash "${RUNNER_TEMP}/gh-aw/actions/install_copilot_cli.sh" 1.0.115 --checksums-sha256 ed34c70ab8194027aae48a728f80952fc10889bf4d81f21313b359acc8a8d034 --prefer-toolcache --cooldown-days 0[0m
+2026-12-27T13:50:55.6435547Z shell: /usr/bin/bash -e {0}
+2026-12-27T13:50:55.6435833Z env:
+2026-12-27T13:50:55.6436070Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-27T13:50:55.6436361Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-27T13:50:55.6436634Z   GH_AW_OTEL_METRICS: true
+2026-12-27T13:50:55.6437109Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-27T13:50:55.6438080Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=MR-KH21/skills-agentic-workflows-that-read-the-room,gh-aw.run.id=52117941598,github.run_id=52117941598,gh-aw.engine.id=copilot
+2026-12-27T13:50:55.6439025Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-27T13:50:55.6439301Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-27T13:50:55.6439563Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-27T13:50:55.6439853Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-27T13:50:55.6440176Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-27T13:50:55.6440433Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-27T13:50:55.6440803Z   GH_AW_NODE: /home/runner/actions-runner/extracted/externals/node24/bin/node
+2026-12-27T13:50:55.6441281Z   GITHUB_AW_OTEL_TRACE_ID: eda896158a12a8d7519a1cb9c911c3c1
+2026-12-27T13:50:55.6441658Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 1300592e26212dc2
+2026-12-27T13:50:55.6441993Z   GITHUB_AW_OTEL_JOB_START_MS: 1798379441676
+2026-12-27T13:50:55.6442335Z   GH_AW_RUNTIME_TMP_DIR: /tmp/gh-aw-runtime-eaxapt
+2026-12-27T13:50:55.6442674Z   GH_AW_RUNTIME_TMP_ID: 2049:8564151:1001
+2026-12-27T13:50:55.6442985Z   TMPDIR: /tmp/gh-aw-runtime-eaxapt
+2026-12-27T13:50:55.6443270Z   GH_HOST: github.com
+2026-12-27T13:50:55.6445910Z   GITHUB_TOKEN: ***
+2026-12-27T13:50:55.6446183Z   GH_AW_COPILOT_MIN_VERSION: 1.0.35
+2026-12-27T13:50:55.6446463Z ##[endgroup]
+2026-12-27T13:50:55.6719900Z Ensuring correct ownership of /home/runner/.copilot...
+2026-12-27T13:50:55.6923417Z Installing GitHub Copilot CLI version 1.0.115 (os: Linux, arch: x86_64)...
+2026-12-27T13:50:55.7022718Z Using Copilot CLI minimum version from GH_AW_COPILOT_MIN_VERSION: 1.0.35
+2026-12-27T13:50:55.7041320Z Explicit Copilot CLI version argument provided (1.0.115); skipping compat matrix resolution.
+2026-12-27T13:50:55.7048705Z Searching toolcache for GitHub Copilot CLI (requested: 1.0.115, arch: x64, range: 1.0.35..none)...
+2026-12-27T13:50:55.7055252Z   Scanning toolcache root: /opt/hostedtoolcache/copilot-cli
+2026-12-27T13:50:55.7307547Z   Found candidate: /opt/hostedtoolcache/copilot-cli/1.0.115/x64/bin/copilot (version: 1.0.115, arch: x64)
+2026-12-27T13:50:55.7317444Z   Exact version match found: /opt/hostedtoolcache/copilot-cli/1.0.115/x64/bin/copilot
+2026-12-27T13:50:55.7432638Z Using cached GitHub Copilot CLI from /opt/hostedtoolcache/copilot-cli/1.0.115/x64/bin/copilot
+2026-12-27T13:50:55.7434336Z Activating cached Copilot CLI from /opt/hostedtoolcache/copilot-cli/1.0.115/x64/bin/copilot...
+2026-12-27T13:50:55.7435309Z   Prepended /usr/local/bin to PATH
+2026-12-27T13:50:55.7436638Z   Exporting /usr/local/bin to GITHUB_PATH (/home/runner/work/_temp/_runner_file_commands/add_path_f7514c57-c120-4016-987a-e607184376b4)
+2026-12-27T13:50:55.7437559Z   Installing wrapper at /usr/local/bin/copilot
+2026-12-27T13:50:55.7729415Z   Wrapper installed at /usr/local/bin/copilot
+2026-12-27T13:50:55.7730375Z Verifying cached Copilot CLI installation...
+2026-12-27T13:50:55.7736103Z   Resolved copilot binary: /usr/local/bin/copilot
+2026-12-27T13:50:55.7736927Z   Canonical install path: /usr/local/bin/copilot
+2026-12-27T13:51:06.5937207Z Package extraction took 6029ms
+2026-12-27T13:51:06.6436302Z GitHub Copilot CLI 1.0.115.
+2026-12-27T13:51:06.6437037Z Run 'copilot update' to check for updates.
+2026-12-27T13:51:06.6619035Z ✓ Copilot CLI installation complete (cached)

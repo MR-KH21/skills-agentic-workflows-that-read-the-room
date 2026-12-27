@@ -1,0 +1,4 @@
+﻿2026-12-27T13:51:51.5361728Z Post job cleanup.
+2026-12-27T13:51:51.5943022Z [info] [otlp] sending conclusion span "gh-aw.safe_outputs.conclusion" to configured endpoints
+2026-12-27T13:51:51.6044416Z [info] [otlp] conclusion span export attempted
+2026-12-27T13:51:51.6045238Z Warning: leaving shared /tmp/gh-aw untouched; per-invocation ownership cannot be established.

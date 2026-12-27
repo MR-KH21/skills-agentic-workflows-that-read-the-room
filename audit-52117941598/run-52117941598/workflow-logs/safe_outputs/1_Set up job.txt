@@ -1,0 +1,38 @@
+﻿2026-12-27T13:51:42.5467023Z Current runner version: '2.338.2'
+2026-12-27T13:51:42.5483388Z ##[group]Runner Image Provisioner
+2026-12-27T13:51:42.5484012Z Hosted Compute Agent
+2026-12-27T13:51:42.5484531Z Version: 20261207.648
+2026-12-27T13:51:42.5484995Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-27T13:51:42.5485533Z Build Date: 2026-12-07T12:11:09Z
+2026-12-27T13:51:42.5485997Z Worker ID: {585fe1e6-cc96-4895-bc88-eb16ad4a9c14}
+2026-12-27T13:51:42.5486475Z Region: centralus
+2026-12-27T13:51:42.5486873Z Cloud: Azure
+2026-12-27T13:51:42.5487236Z ##[endgroup]
+2026-12-27T13:51:42.5488112Z ##[group]Operating System
+2026-12-27T13:51:42.5488535Z Ubuntu
+2026-12-27T13:51:42.5488892Z 26.04.1
+2026-12-27T13:51:42.5489288Z LTS
+2026-12-27T13:51:42.5489662Z ##[endgroup]
+2026-12-27T13:51:42.5490046Z ##[group]Runner Image
+2026-12-27T13:51:42.5490456Z Image: ubuntu-26.04
+2026-12-27T13:51:42.5490843Z Version: 20261214.36.1
+2026-12-27T13:51:42.5491725Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-27T13:51:42.5492927Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-27T13:51:42.5493579Z ##[endgroup]
+2026-12-27T13:51:42.5494483Z ##[group]GITHUB_TOKEN Permissions
+2026-12-27T13:51:42.5495995Z Contents: write
+2026-12-27T13:51:42.5496409Z Issues: write
+2026-12-27T13:51:42.5496811Z Metadata: read
+2026-12-27T13:51:42.5497188Z PullRequests: write
+2026-12-27T13:51:42.5497562Z ##[endgroup]
+2026-12-27T13:51:42.5498956Z Secret source: Actions
+2026-12-27T13:51:42.5499550Z Cache mode: write
+2026-12-27T13:51:42.5500035Z Prepare workflow directory
+2026-12-27T13:51:42.5875722Z Prepare all required actions
+2026-12-27T13:51:42.5927408Z Getting action download info
+2026-12-27T13:51:42.9536204Z Download action repository 'github/gh-aw-actions@77d9990c6365a3aec005be071518ac236abafce5' (SHA:77d9990c6365a3aec005be071518ac236abafce5)
+2026-12-27T13:51:43.6595263Z Download action repository 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333' (SHA:9000827ccba6bdab643e8b6fd33ac0654aef8333)
+2026-12-27T13:51:44.0239825Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-27T13:51:44.0843937Z Download action repository 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3' (SHA:3a2844b7e9c422d3c10d287c895573f7108da1b3)
+2026-12-27T13:51:44.3879617Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-27T13:51:44.5444913Z Complete job name: safe_outputs

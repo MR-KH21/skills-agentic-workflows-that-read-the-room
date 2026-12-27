@@ -1,0 +1,8 @@
+﻿2026-12-27T13:51:33.7319906Z Evaluate and set job outputs
+2026-12-27T13:51:33.7325317Z Set output 'detection_conclusion'
+2026-12-27T13:51:33.7327134Z Set output 'detection_model_names_unavailable'
+2026-12-27T13:51:33.7328051Z Set output 'detection_models'
+2026-12-27T13:51:33.7328429Z Set output 'detection_reason'
+2026-12-27T13:51:33.7328800Z Set output 'detection_success'
+2026-12-27T13:51:33.7329163Z Set output 'run_detection'
+2026-12-27T13:51:33.7329905Z Cleaning up orphan processes

@@ -1,0 +1,2 @@
+{"timestamp":"2026-12-27T13:48:37.645Z","source":"response_headers","operation":"repos.getContent","credentialSource":"unknown","resource":"core","limit":5000,"remaining":4999,"used":1,"reset":"2026-12-27T14:48:37.000Z"}
+{"timestamp":"2026-12-27T13:48:37.905Z","source":"response_headers","operation":"repos.getContent","credentialSource":"unknown","resource":"core","limit":5000,"remaining":4998,"used":2,"reset":"2026-12-27T14:48:37.000Z"}
